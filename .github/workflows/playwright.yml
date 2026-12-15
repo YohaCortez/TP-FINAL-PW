@@ -1,27 +1,49 @@
-name: Playwright Tests
+# Nombre que se mostrará en la pestaña Actions de GitHub.
+name: Pruebas de SauceDemo
+
+# Ejecuta el workflow cuando se crea o actualiza un Pull Request hacia main.
 on:
-  push:
-    branches: [ main, master ]
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+
 jobs:
   test:
+    # Evita que el job permanezca ejecutándose indefinidamente.
     timeout-minutes: 60
+
+    # Utiliza una máquina virtual Linux provista por GitHub.
     runs-on: ubuntu-latest
+
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      # Descarga el contenido del repositorio en la máquina virtual.
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      # Instala una versión LTS de Node.js.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # Instala exactamente las dependencias registradas en package-lock.json.
+      - name: Instalar dependencias
+        run: npm ci
+
+      # Instala únicamente Chromium y las dependencias de Linux que necesita.
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Ejecuta solamente las pruebas identificadas con la etiqueta @saucedemo.
+      - name: Ejecutar pruebas de SauceDemo
+        run: npm run test:saucedemo
+
+      # Publica el reporte HTML aunque el paso de pruebas haya fallado.
+      # No intenta publicarlo si el workflow fue cancelado manualmente.
+      - name: Publicar reporte de Playwright
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30

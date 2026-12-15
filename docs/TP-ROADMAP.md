@@ -56,13 +56,13 @@ reutilizando la arquitectura del proyecto.
 - [ ] Realizar commit y push.
 
 ## 4. GitHub Actions
-- [ ] Analizar workflow existente.
-- [ ] Configurar trigger para Pull Requests.
-- [ ] Verificar instalación de dependencias.
-- [ ] Verificar instalación de Chromium.
-- [ ] Limitar ejecución a SauceDemo.
-- [ ] Publicar reporte incluso si hay fallos.
-- [ ] Revisar configuración.
+- [x] Analizar workflow existente.
+- [x] Configurar trigger para Pull Requests.
+- [x] Verificar instalación de dependencias.
+- [x] Verificar instalación de Chromium.
+- [x] Limitar ejecución a SauceDemo.
+- [x] Publicar reporte incluso si hay fallos.
+- [x] Revisar configuración.
 - [ ] Realizar commit y push.
 - [ ] Validar ejecución en GitHub Actions.
 

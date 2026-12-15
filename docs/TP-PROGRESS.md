@@ -444,3 +444,122 @@ alcanzará después de realizar commit y push con aprobación explícita.
 
 Solicitar aprobación para realizar commit y push de la Actividad 3. Una vez
 cerrada, iniciar la Actividad 4 - GitHub Actions con aprobación explícita.
+
+## Actividad 4 - GitHub Actions
+
+- Estado: implementada y validada localmente; pendientes commit, push y
+  ejecución real en GitHub Actions.
+- Fecha de implementación y validación local: 2026-12-15.
+- Baseline de comparación: 28 passed, 0 failed, 0 skipped y 0 flaky.
+- Rama de trabajo: `tp-final`.
+
+### Objetivo
+
+Adaptar el workflow existente para ejecutar exclusivamente la suite de
+SauceDemo ante Pull Requests hacia `main`, instalando las dependencias del
+proyecto y Chromium, y publicando el reporte HTML de Playwright incluso cuando
+fallen las pruebas.
+
+### Resumen de implementación
+
+- Se adaptó el workflow existente `.github/workflows/playwright.yml`; no se
+  crearon workflows adicionales.
+- El evento quedó limitado a Pull Requests dirigidos a `main`.
+- Se mantuvieron `actions/checkout@v4` y `actions/setup-node@v4`.
+- Las dependencias del proyecto se instalan mediante `npm ci`.
+- Chromium y sus dependencias de sistema se instalan mediante
+  `npx playwright install --with-deps chromium`.
+- La ejecución quedó limitada a SauceDemo mediante
+  `npm run test:saucedemo`.
+- `actions/upload-artifact@v4` publica `playwright-report/` con una retención de
+  30 días.
+- La condición `${{ !cancelled() }}` permite publicar el reporte cuando las
+  pruebas fallan, pero evita intentarlo si el workflow fue cancelado.
+- Se agregaron nombres descriptivos y comentarios en español para facilitar la
+  comprensión y defensa de la configuración.
+
+### Archivos modificados
+
+| Archivo | Propósito |
+| --- | --- |
+| `.github/workflows/playwright.yml` | Configura la ejecución de SauceDemo ante Pull Requests y publica el reporte HTML. |
+| `docs/TP-ROADMAP.md` | Registra las tareas verificadas y mantiene pendientes las validaciones remotas. |
+| `docs/TP-PROGRESS.md` | Documenta implementación, resultados, decisiones y riesgos de la actividad. |
+
+No fue necesario modificar `package.json` ni `playwright.config.ts`.
+
+### Decisiones técnicas
+
+- Se eliminó el evento `push` para ajustar el workflow al alcance solicitado y
+  evitar ejecuciones adicionales.
+- Se eliminó la referencia a `master` porque la rama base del proyecto es
+  `main`.
+- Se reutilizó el script existente `test:saucedemo`, evitando duplicar el
+  comando de filtrado en el workflow.
+- Se instaló únicamente Chromium porque es el único proyecto habilitado en
+  `playwright.config.ts`.
+- Se conservó `node-version: lts/*` del workflow original.
+- No se agregaron dependencias ni abstracciones adicionales.
+
+### Resultados reales
+
+| Ejecución | Passed | Failed | Skipped | Flaky reportados | Workers | Duración |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primera regresión válida | 27 | 1 | 0 | 0 | 4 | 14.0 s |
+| Segunda regresión completa | 28 | 0 | 0 | 0 | 4 | 7.0 s |
+
+La primera regresión válida presentó un fallo en CP-03 al encontrar vacío el
+carrito después de agregar un producto desde la página de detalle. La ejecución
+completa posterior pasó correctamente y recuperó el baseline de 28 casos.
+
+La primera ejecución realizada dentro del entorno restringido fue descartada
+como evidencia funcional porque Chromium no pudo iniciarse por permisos del
+sandbox. Las ejecuciones registradas en la tabla se realizaron fuera de esa
+restricción.
+
+### Code Review, hallazgos y riesgos
+
+- `git diff --check` no detectó errores de espacios ni formato en el workflow.
+- La revisión confirmó que el workflow ejecuta únicamente SauceDemo.
+- La configuración del reporte HTML es compatible con la ruta publicada como
+  artefacto.
+- No se identificaron cambios innecesarios en otros archivos del proyecto.
+- Se observó un fallo transitorio de CP-03 entre dos regresiones consecutivas.
+  No se modificaron el test ni sus assertions.
+- En GitHub Actions, la variable `CI` activará un worker y hasta dos reintentos,
+  según `playwright.config.ts`; las ejecuciones locales utilizaron cuatro
+  workers y no aplicaron reintentos.
+- La activación por Pull Request y la descarga del artefacto todavía no fueron
+  verificadas en GitHub.
+- SauceDemo es una aplicación externa; su disponibilidad o rendimiento puede
+  afectar la ejecución remota.
+
+### Definition of Done
+
+| Criterio | Estado |
+| --- | --- |
+| Requerimientos implementados | Cumplido |
+| Configuración revisada | Cumplido |
+| Validación estática | Cumplido |
+| Regresión SauceDemo exitosa | Cumplido |
+| Evidencia local registrada | Cumplido |
+| Ejecución en GitHub Actions | Pendiente |
+| Roadmap y progreso actualizados | Cumplido |
+| Cambios comprometidos y publicados | Pendiente |
+
+La Actividad 4 no debe marcarse como completamente cerrada hasta verificar una
+ejecución real del workflow y la publicación de `playwright-report` en GitHub.
+
+### Pendientes
+
+- Revisar el diff final de código y documentación.
+- Realizar commit y push con aprobación explícita.
+- Crear o actualizar un Pull Request hacia `main`.
+- Verificar que el workflow finalice correctamente.
+- Confirmar que el artefacto `playwright-report` pueda descargarse.
+
+### Próximo paso recomendado
+
+Revisar el estado y el diff final. Después, solicitar aprobación para preparar
+el commit y el push. La validación remota se realizará mediante el Pull Request
+sin crear workflows adicionales.
