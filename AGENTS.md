@@ -109,6 +109,9 @@ the corresponding verification.
 
 ## 8. Git Rules
 
+- Write all commit messages in Spanish.
+- Follow the Conventional Commits format.
+- Use clear and descriptive commit messages.
 - Work only on the tp-final branch.
 - Preserve the original main branch.
 - Verify the current branch before modifying files.
