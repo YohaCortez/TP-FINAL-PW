@@ -43,16 +43,16 @@ reutilizando la arquitectura del proyecto.
 - [x] Realizar commit y push.
 
 ## 3. Checkout Validations
-- [ ] Validar productos del carrito.
-- [ ] Validar productos del resumen.
-- [ ] Validar precios individuales.
-- [ ] Validar subtotal.
-- [ ] Validar impuestos.
-- [ ] Validar total.
-- [ ] Validar confirmación de compra.
-- [ ] Ejecutar pruebas y regresión.
-- [ ] Realizar Code Review.
-- [ ] Documentar resultados.
+- [x] Validar productos del carrito.
+- [x] Validar productos del resumen.
+- [x] Validar precios individuales.
+- [x] Validar subtotal.
+- [x] Validar impuestos.
+- [x] Validar total.
+- [x] Validar confirmación de compra.
+- [x] Ejecutar pruebas y regresión.
+- [x] Realizar Code Review.
+- [x] Documentar resultados.
 - [ ] Realizar commit y push.
 
 ## 4. GitHub Actions

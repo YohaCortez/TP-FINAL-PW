@@ -9,7 +9,7 @@
 - [x] Inspección DOM de redes sociales
 - [x] Implementación de redes sociales
 - [x] Escenarios JSON
-- [ ] Validaciones de checkout
+- [x] Validaciones de checkout
 - [ ] GitHub Actions
 - [ ] README
 - [ ] Regresión final
@@ -326,3 +326,121 @@ registra 28 tests esperados y exitosos, 4 workers y una duración de 13144.06 ms
 Solicitar aprobación explícita para iniciar la Actividad 3 - Checkout
 Validations. No comenzar sus cambios durante el cierre administrativo de esta
 actividad.
+
+## Actividad 3 - Checkout Validations
+
+- Estado: técnicamente completada; pendiente de commit y push.
+- Fecha de cierre técnico: 2026-12-15.
+- Baseline de comparación: regresión aprobada de la Actividad 2 con 28 passed,
+  0 failed, 0 skipped y 0 flaky.
+- Próxima actividad: Actividad 4 - GitHub Actions, después del cierre
+  administrativo de esta actividad.
+
+### Objetivo
+
+Completar las validaciones de precios individuales y consistencia matemática
+del checkout para los dos escenarios JSON, conservando las assertions de
+productos, cantidades, importes esperados y confirmación de compra.
+
+### Resumen de implementación
+
+- La estudiante realizó manualmente la implementación guiada de los cambios
+  principales. El bloque final de consistencia matemática y la normalización
+  de formato se integraron con su autorización expresa.
+- Se reutilizó `loadSauceDemoProducts()` y el catálogo existente como fuente
+  única de precios esperados; no se modificaron JSON ni providers.
+- Se agregó `getItemPrice(productName)` a
+  `SauceCheckoutOverviewPage`, con un locator acotado al contenedor del
+  resumen y verificado contra el DOM real con dos productos.
+- Cada producto se resuelve por nombre contra el catálogo. Un producto ausente
+  genera un error explícito antes de definir los tests.
+- Se valida que cada escenario tenga una sola unidad por producto mediante un
+  `Set`, precondición necesaria para sumar precios sin multiplicar cantidades.
+- El flujo `completa el checkout` valida el precio individual de cada producto
+  en el carrito y en el resumen para ambos escenarios.
+- Los precios, subtotal, impuesto y total reales se convierten a centavos. El
+  cálculo con enteros evita errores de precisión de punto flotante.
+- Un importe con formato distinto de `$00.00` o de una etiqueta terminada en
+  `$00.00` genera un error explícito.
+- Se verifica que la suma de precios reales sea igual al subtotal real y que
+  subtotal más impuesto sea igual al total, sin asumir una tasa fiscal fija.
+- Se conservaron las assertions exactas contra `scenario.expected`, evitando
+  que la consistencia matemática dependa únicamente de los datos esperados.
+
+### Cobertura de los escenarios
+
+| Escenario | Precios en carrito | Precios en resumen | Suma y subtotal | Subtotal, impuesto y total |
+| --- | --- | --- | --- | --- |
+| Checkout exitoso con dos productos | Cubierto | Cubierto | Cubierto | Cubierto |
+| Checkout exitoso con tres productos | Cubierto | Cubierto | Cubierto | Cubierto |
+
+### Archivos modificados
+
+| Archivo | Propósito |
+| --- | --- |
+| `pages/saucedemo/SauceCheckoutOverviewPage.ts` | Expone el precio asociado a cada producto del resumen. |
+| `tests/saucedemo/SauceDemoCheckoutTest.spec.ts` | Reutiliza el catálogo y agrega assertions de precios y consistencia matemática. |
+| `docs/TP-ROADMAP.md` | Registra las tareas técnicas verificadas y mantiene commit y push pendientes. |
+| `docs/TP-PROGRESS.md` | Documenta implementación, cobertura, evidencia y riesgos de la actividad. |
+
+`AGENTS.md` conserva un cambio previo y no forma parte de la Actividad 3.
+
+### Resultados reales
+
+| Ejecución | Passed | Failed | Skipped | Flaky | Workers | Duración |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Checkout aislado | 8 | 0 | 0 | 0 | 4 | 6.2 s |
+| Regresión SauceDemo | 28 | 0 | 0 | 0 | 4 | 10.2 s |
+
+La regresión mantuvo el resultado de la Actividad 2: 28 passed, 0 failed, 0
+skipped y 0 flaky. La duración cambió de 13.1 s a 10.2 s, una variación normal
+de ejecución.
+
+### Code Review, hallazgos y riesgos
+
+- No se identificaron defectos bloqueantes.
+- Las assertions utilizan valores reales de la interfaz para los cálculos y
+  fuentes independientes para comparar precios e importes esperados.
+- Los locators de precios se sincronizan mediante assertions web-first; las
+  páginas esperan el primer producto visible antes de leer sus datos.
+- Hallazgo no bloqueante: la ejecución mostró advertencias por la combinación
+  de `NO_COLOR` y `FORCE_COLOR`, sin impacto en los resultados.
+- Hallazgo fuera de alcance: `git diff --check` informa una línea en blanco al
+  final del cambio previo de `AGENTS.md`. Los archivos de la Actividad 3 no
+  presentan errores de espacios ni formato.
+- Riesgo residual aceptado: no se forzaron datos inválidos para ejecutar las
+  guardas de producto inexistente o formato monetario; se verificaron mediante
+  Code Review.
+- Riesgo residual aceptado: un cambio legítimo de precios o textos fiscales
+  exigirá actualizar los datos esperados.
+- Riesgo residual aceptado: los locators por `hasText` dependen de nombres de
+  producto únicos y no solapados, condición cumplida por el catálogo actual.
+- Riesgo residual aceptado: si se permiten cantidades mayores a una unidad, el
+  cálculo deberá multiplicar precio por cantidad.
+
+### Definition of Done
+
+| Criterio | Estado |
+| --- | --- |
+| Requerimientos cubiertos | Cumplido |
+| Implementación revisada | Cumplido |
+| Testing aislado exitoso | Cumplido |
+| Regresión SauceDemo exitosa | Cumplido |
+| Evidencia registrada | Cumplido |
+| Sin bloqueantes pendientes | Cumplido |
+| Roadmap y progreso actualizados | Cumplido |
+| Cambios comprometidos y publicados | Pendiente |
+
+La Actividad 3 está técnicamente completada. La Definition of Done completa se
+alcanzará después de realizar commit y push con aprobación explícita.
+
+### Pendientes
+
+- Preparar y realizar los commits de código y documentación.
+- Publicar los commits en `origin/tp-final`.
+- Verificar la rama remota antes de cerrar administrativamente la actividad.
+
+### Próximo paso recomendado
+
+Solicitar aprobación para realizar commit y push de la Actividad 3. Una vez
+cerrada, iniciar la Actividad 4 - GitHub Actions con aprobación explícita.
