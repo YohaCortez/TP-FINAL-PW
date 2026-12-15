@@ -329,12 +329,14 @@ actividad.
 
 ## Actividad 3 - Checkout Validations
 
-- Estado: técnicamente completada; pendiente de commit y push.
-- Fecha de cierre técnico: 2026-12-15.
+- Estado: implementación, verificación, commit y push completos.
+- Fecha de cierre técnico y administrativo: 2026-12-15.
+- Commits publicados:
+  `b333cf1 test(saucedemo): completar validaciones del checkout` y
+  `6509b6f docs: documentar cierre técnico del checkout`.
 - Baseline de comparación: regresión aprobada de la Actividad 2 con 28 passed,
   0 failed, 0 skipped y 0 flaky.
-- Próxima actividad: Actividad 4 - GitHub Actions, después del cierre
-  administrativo de esta actividad.
+- Próxima actividad: Actividad 4 - GitHub Actions.
 
 ### Objetivo
 
@@ -380,7 +382,7 @@ productos, cantidades, importes esperados y confirmación de compra.
 | --- | --- |
 | `pages/saucedemo/SauceCheckoutOverviewPage.ts` | Expone el precio asociado a cada producto del resumen. |
 | `tests/saucedemo/SauceDemoCheckoutTest.spec.ts` | Reutiliza el catálogo y agrega assertions de precios y consistencia matemática. |
-| `docs/TP-ROADMAP.md` | Registra las tareas técnicas verificadas y mantiene commit y push pendientes. |
+| `docs/TP-ROADMAP.md` | Registra las tareas técnicas verificadas y el cierre de la actividad. |
 | `docs/TP-PROGRESS.md` | Documenta implementación, cobertura, evidencia y riesgos de la actividad. |
 
 `AGENTS.md` conserva un cambio previo y no forma parte de la Actividad 3.
@@ -429,21 +431,19 @@ de ejecución.
 | Evidencia registrada | Cumplido |
 | Sin bloqueantes pendientes | Cumplido |
 | Roadmap y progreso actualizados | Cumplido |
-| Cambios comprometidos y publicados | Pendiente |
+| Cambios comprometidos y publicados | Cumplido |
 
-La Actividad 3 está técnicamente completada. La Definition of Done completa se
-alcanzará después de realizar commit y push con aprobación explícita.
+La Actividad 3 cumple su Definition of Done. La implementación y su
+documentación fueron publicadas en `origin/tp-final`.
 
 ### Pendientes
 
-- Preparar y realizar los commits de código y documentación.
-- Publicar los commits en `origin/tp-final`.
-- Verificar la rama remota antes de cerrar administrativamente la actividad.
+- Ninguno para la Actividad 3.
 
 ### Próximo paso recomendado
 
-Solicitar aprobación para realizar commit y push de la Actividad 3. Una vez
-cerrada, iniciar la Actividad 4 - GitHub Actions con aprobación explícita.
+Actividad cerrada. La Actividad 4 se inició posteriormente con aprobación
+explícita.
 
 ## Actividad 4 - GitHub Actions
 
@@ -486,7 +486,7 @@ fallen las pruebas.
 | Archivo | Propósito |
 | --- | --- |
 | `.github/workflows/playwright.yml` | Configura la ejecución de SauceDemo ante Pull Requests y publica el reporte HTML. |
-| `docs/TP-ROADMAP.md` | Registra las tareas verificadas y mantiene pendientes las validaciones remotas. |
+| `docs/TP-ROADMAP.md` | Registra las tareas verificadas y el cierre de la actividad. |
 | `docs/TP-PROGRESS.md` | Documenta implementación, resultados, decisiones y riesgos de la actividad. |
 
 No fue necesario modificar `package.json` ni `playwright.config.ts`.
@@ -546,8 +546,8 @@ restricción.
 - En GitHub Actions, la variable `CI` activará un worker y hasta dos reintentos,
   según `playwright.config.ts`; las ejecuciones locales utilizaron cuatro
   workers y no aplicaron reintentos.
-- La activación por Pull Request y la descarga del artefacto todavía no fueron
-  verificadas en GitHub.
+- La activación mediante Pull Request fue verificada en GitHub Actions y el
+  artefacto `playwright-report` fue descargado y abierto correctamente.
 - SauceDemo es una aplicación externa; su disponibilidad o rendimiento puede
   afectar la ejecución remota.
 
