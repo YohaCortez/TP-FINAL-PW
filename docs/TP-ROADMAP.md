@@ -53,7 +53,7 @@ reutilizando la arquitectura del proyecto.
 - [x] Ejecutar pruebas y regresión.
 - [x] Realizar Code Review.
 - [x] Documentar resultados.
-- [ ] Realizar commit y push.
+- [x] Realizar commit y push.
 
 ## 4. GitHub Actions
 - [x] Analizar workflow existente.
@@ -63,8 +63,8 @@ reutilizando la arquitectura del proyecto.
 - [x] Limitar ejecución a SauceDemo.
 - [x] Publicar reporte incluso si hay fallos.
 - [x] Revisar configuración.
-- [ ] Realizar commit y push.
-- [ ] Validar ejecución en GitHub Actions.
+- [x] Realizar commit y push.
+- [x] Validar ejecución en GitHub Actions.
 
 ## 5. Final Review & Delivery
 - [ ] Revisar cumplimiento de la consigna.

@@ -10,7 +10,7 @@
 - [x] Implementación de redes sociales
 - [x] Escenarios JSON
 - [x] Validaciones de checkout
-- [ ] GitHub Actions
+- [x] GitHub Actions
 - [ ] README
 - [ ] Regresión final
 - [ ] Pull Request
@@ -447,11 +447,14 @@ cerrada, iniciar la Actividad 4 - GitHub Actions con aprobación explícita.
 
 ## Actividad 4 - GitHub Actions
 
-- Estado: implementada y validada localmente; pendientes commit, push y
-  ejecución real en GitHub Actions.
-- Fecha de implementación y validación local: 2026-12-15.
-- Baseline de comparación: 28 passed, 0 failed, 0 skipped y 0 flaky.
-- Rama de trabajo: `tp-final`.
+- Estado: implementación, verificación local, commit, push y validación en
+  GitHub Actions completados.
+- Fecha de cierre técnico y administrativo: 2026-12-15.
+- Commit publicado:
+  `17d80ed ci: configurar pruebas de SauceDemo en pull requests`.
+- Pull Request: `#1 - PW - TP FINAL | Automatización E2E de SauceDemo con Playwright`.
+- Workflow validado: `Pruebas de SauceDemo`, ejecución `#2`.
+- Rama remota verificada: `origin/tp-final`.
 
 ### Objetivo
 
@@ -507,6 +510,20 @@ No fue necesario modificar `package.json` ni `playwright.config.ts`.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Primera regresión válida | 27 | 1 | 0 | 0 | 4 | 14.0 s |
 | Segunda regresión completa | 28 | 0 | 0 | 0 | 4 | 7.0 s |
+| GitHub Actions - PR #1 | 28 | 0 | 0 | 0 | 1 | 13.4 s |
+
+### Evidencia de GitHub Actions
+
+- El Pull Request #1 activó correctamente el workflow.
+- El job `test` finalizó con estado `success` en 1 min 8 s.
+- GitHub Actions ejecutó 28 pruebas con un worker.
+- Resultado: 28 passed en 13.4 s.
+- La descarga del repositorio, configuración de Node.js, instalación de
+  dependencias, instalación de Chromium, ejecución de SauceDemo y publicación
+  del reporte finalizaron correctamente.
+- El artefacto `playwright-report` fue publicado con una retención de 30 días.
+- El artefacto fue descargado, descomprimido y su archivo `index.html` pudo
+  abrirse correctamente.
 
 La primera regresión válida presentó un fallo en CP-03 al encontrar vacío el
 carrito después de agregar un producto desde la página de detalle. La ejecución
@@ -543,23 +560,18 @@ restricción.
 | Validación estática | Cumplido |
 | Regresión SauceDemo exitosa | Cumplido |
 | Evidencia local registrada | Cumplido |
-| Ejecución en GitHub Actions | Pendiente |
+| Ejecución en GitHub Actions | Cumplido |
 | Roadmap y progreso actualizados | Cumplido |
-| Cambios comprometidos y publicados | Pendiente |
+| Cambios comprometidos y publicados | Cumplido |
 
-La Actividad 4 no debe marcarse como completamente cerrada hasta verificar una
-ejecución real del workflow y la publicación de `playwright-report` en GitHub.
+La Actividad 4 cumple su Definition of Done: el workflow fue validado mediante
+el Pull Request #1 y el reporte de Playwright quedó disponible como artefacto.
 
 ### Pendientes
 
-- Revisar el diff final de código y documentación.
-- Realizar commit y push con aprobación explícita.
-- Crear o actualizar un Pull Request hacia `main`.
-- Verificar que el workflow finalice correctamente.
-- Confirmar que el artefacto `playwright-report` pueda descargarse.
+- Ninguno para la Actividad 4.
 
 ### Próximo paso recomendado
 
-Revisar el estado y el diff final. Después, solicitar aprobación para preparar
-el commit y el push. La validación remota se realizará mediante el Pull Request
-sin crear workflows adicionales.
+Solicitar aprobación explícita para iniciar la Actividad 5 - Final Review &
+Delivery. No realizar todavía el merge del Pull Request.
