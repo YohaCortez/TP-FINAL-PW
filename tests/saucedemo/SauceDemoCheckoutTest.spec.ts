@@ -139,6 +139,9 @@ test.describe(
               await inventoryPage.addProductToCart(product);
             }
             await inventoryPage.openCart();
+            // Espera el primer ítem visible para evitar leer el carrito
+            // antes de que termine la navegación.
+            await cartPage.waitUntilLoaded();
             expect(await cartPage.getItemNames()).toEqual(scenario.products);
           });
 

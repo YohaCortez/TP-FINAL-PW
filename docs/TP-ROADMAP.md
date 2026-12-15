@@ -26,20 +26,20 @@ reutilizando la arquitectura del proyecto.
 - [x] Ejecutar regresión completa.
 - [x] Realizar Code Review final.
 - [x] Registrar evidencia.
-- [ ] Realizar commit y push.
+- [x] Realizar commit y push.
 
 ## 2. JSON & Data Driven Testing
-- [ ] Analizar JSON existente.
-- [ ] Analizar checkoutScenarioProvider.
-- [ ] Analizar test de checkout.
-- [ ] Definir segundo escenario.
-- [ ] Verificar productos y precios.
-- [ ] Agregar escenario al JSON.
-- [ ] Validar ejecución mediante provider.
-- [ ] Ejecutar pruebas aisladas.
-- [ ] Ejecutar regresión.
-- [ ] Realizar Code Review.
-- [ ] Documentar resultados.
+- [x] Analizar JSON existente.
+- [x] Analizar checkoutScenarioProvider.
+- [x] Analizar test de checkout.
+- [x] Definir segundo escenario.
+- [x] Verificar productos y precios.
+- [x] Agregar escenario al JSON.
+- [x] Validar ejecución mediante provider.
+- [x] Ejecutar pruebas aisladas.
+- [x] Ejecutar regresión.
+- [x] Realizar Code Review.
+- [x] Documentar resultados.
 - [ ] Realizar commit y push.
 
 ## 3. Checkout Validations

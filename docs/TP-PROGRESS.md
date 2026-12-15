@@ -8,7 +8,7 @@
 - [x] Baseline: 21/21 passed
 - [x] Inspección DOM de redes sociales
 - [x] Implementación de redes sociales
-- [ ] Escenarios JSON
+- [x] Escenarios JSON
 - [ ] Validaciones de checkout
 - [ ] GitHub Actions
 - [ ] README
@@ -17,9 +17,10 @@
 
 ## Actividad 1 - Social Links
 
-- Estado: implementación y verificación completas.
-- Fecha de cierre técnico: 2026-12-15.
-- Pendiente administrativo: commit y push, sujetos a autorización.
+- Estado: implementación, verificación, commit y push completos.
+- Fecha de cierre técnico y administrativo: 2026-12-15.
+- Commit publicado: `40aca2e test(saucedemo): validar enlaces social Network`.
+- Rama remota verificada: `origin/tp-final`.
 
 ### Objetivo
 
@@ -132,11 +133,181 @@ test fallido.
 
 ### Pendientes
 
-- [ ] Preparar y realizar commit con autorización.
-- [ ] Realizar push con autorización.
-- [ ] Iniciar la Actividad 2 solamente después de aprobación explícita.
+- Ninguno. La actividad quedó publicada en `origin/tp-final`.
 
 ### Próximo paso recomendado
 
-Revisar los resultados finales y autorizar, si corresponde, la preparación del
-commit. No iniciar todavía los escenarios JSON.
+Actividad cerrada. La Actividad 2 se inició posteriormente con aprobación
+explícita.
+
+## Actividad 2 - JSON & Data Driven Testing
+
+- Estado: técnicamente completada; commit y push pendientes de autorización.
+- Fecha de cierre técnico: 2026-12-15.
+- Próxima actividad funcional: Actividad 3 - Checkout Validations.
+
+### Objetivo
+
+Ampliar el checkout Data Driven de SauceDemo con un segundo escenario definido
+en JSON, reutilizando el provider y la parametrización existentes. Los dos
+escenarios debían ejecutarse de forma independiente, determinista y sin
+duplicar la lógica de prueba.
+
+### Escenarios de compra
+
+| Escenario | Productos | Cliente | Código postal |
+| --- | --- | --- | --- |
+| Checkout exitoso con dos productos | Sauce Labs Backpack; Sauce Labs Bike Light | Test User | `12345` |
+| Checkout exitoso con tres productos | Sauce Labs Fleece Jacket; Sauce Labs Bolt T-Shirt; Sauce Labs Onesie | Sofia Garcia | `5000` |
+
+El escenario original se conservó sin modificaciones. El segundo escenario usa
+un nombre único, una combinación de productos diferente y otros datos de
+cliente.
+
+### Datos verificados directamente en SauceDemo
+
+| Producto | Precio observado |
+| --- | ---: |
+| Sauce Labs Fleece Jacket | `$49.99` |
+| Sauce Labs Bolt T-Shirt | `$15.99` |
+| Sauce Labs Onesie | `$7.99` |
+
+El inventario, el carrito y el resumen mostraron los tres productos en el orden
+definido por el escenario. El badge del carrito mostró `3`.
+
+| Importe o resultado | Texto observado |
+| --- | --- |
+| Subtotal | `Item total: $73.97` |
+| Impuesto | `Tax: $5.92` |
+| Total | `Total: $79.89` |
+| Confirmación | `Thank you for your order!` |
+
+Los valores se obtuvieron de una sesión independiente de SauceDemo y se
+contrastaron con `data/saucedemo-products.json`; no se utilizaron estimaciones.
+
+### Resumen de implementación
+
+- Se agregó un segundo registro a `saucedemo-checkout-scenarios.json` con el
+  mismo esquema del escenario original.
+- Se reutilizó `loadSauceDemoCheckoutScenarios()` sin modificar el provider.
+- El `for...of` existente generó cuatro tests por escenario y ocho tests en
+  total.
+- No se crearon providers, fixtures, Page Objects ni tests adicionales.
+- No se modificó `fullyParallel`; el orden de los datos es determinista y los
+  tests no comparten estado.
+- Durante la primera ejecución se detectó que el checkout completo podía leer
+  el carrito antes de que apareciera su primer ítem.
+- Se reutilizó `SauceCartPage.waitUntilLoaded()` antes de leer los nombres del
+  carrito, con un comentario que documenta la condición esperada.
+- No se ampliaron las assertions reservadas para la Actividad 3.
+
+### Archivos modificados
+
+| Archivo | Estado | Propósito |
+| --- | --- | --- |
+| `data/saucedemo-checkout-scenarios.json` | Modificado | Incorpora el segundo escenario y sus valores verificados. |
+| `tests/saucedemo/SauceDemoCheckoutTest.spec.ts` | Modificado | Espera la carga visible del carrito antes de leer sus productos. |
+| `docs/TP-ROADMAP.md` | Modificado | Sincroniza Social Links y registra las tareas verificadas de la Actividad 2. |
+| `docs/TP-PROGRESS.md` | Modificado | Documenta implementación, evidencia, revisión, regresión y pendientes. |
+
+El cambio previo de `AGENTS.md`, que exige mensajes de commit en español y
+Conventional Commits, se preservó sin modificaciones durante esta actividad.
+
+### Decisiones técnicas
+
+1. Se mantuvo el esquema JSON porque ya representa productos, cliente e
+   importes esperados sin duplicar datos en el spec.
+2. Se conservó el provider porque ya valida la estructura y devuelve todos los
+   registros en el orden declarado.
+3. Se reutilizó la parametrización existente para que agregar un registro
+   genere automáticamente los mismos cuatro casos de prueba.
+4. Los productos e importes se verificaron en SauceDemo antes de guardar el
+   escenario, evitando copiar totales de otra compra.
+5. La sincronización se resolvió con una espera condicional existente, sin
+   esperas fijas ni cambios en las assertions.
+6. No se agregó validación semántica preventiva al provider porque no era
+   necesaria para cumplir el alcance obligatorio.
+7. Las validaciones de precios individuales en carrito y resumen permanecen
+   reservadas para la Actividad 3.
+
+### Cumplimiento de la consigna
+
+| Requisito | Cobertura |
+| --- | --- |
+| Al menos dos compras desde JSON | Dos registros válidos con nombres únicos. |
+| Combinaciones diferentes | Dos productos en el escenario original y tres productos distintos en el nuevo. |
+| Datos de cliente diferentes | Todos los campos del segundo cliente difieren del original. |
+| Usar el provider existente | Ambos registros se cargan mediante `loadSauceDemoCheckoutScenarios()`. |
+| No hardcodear datos en el test | Productos, cliente, importes y confirmación permanecen en el JSON. |
+| Ejecución determinista | No hay selección aleatoria ni dependencias entre escenarios. |
+| Reutilizar arquitectura | Se conservaron provider, fixtures, Page Objects y parametrización. |
+| Verificar ambos escenarios | El spec aislado ejecutó ocho tests exitosos. |
+
+### Resultados reales
+
+| Ejecución | Passed | Failed | Skipped | Flaky | Workers | Duración |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primera ejecución previa a la corrección | 7 | 1 | 0 | 0 | 4 | 4.3 s |
+| Caso fallido después de la corrección | 1 | 0 | 0 | 0 | 1 | 3.6 s |
+| Checkout aislado aprobado | 8 | 0 | 0 | 0 | 4 | 5.0 s |
+| Repetición durante Code Review | 8 | 0 | 0 | 0 | 4 | 5.2 s |
+| Regresión SauceDemo | 28 | 0 | 0 | 0 | 4 | 13.1 s |
+
+La primera ejecución aislada expuso una condición de carrera: la navegación ya
+había mostrado el carrito en la evidencia posterior, pero `getItemNames()` se
+había evaluado antes de que existiera el primer elemento y devolvió una lista
+vacía. Después de agregar `waitUntilLoaded()`, el caso afectado y las dos
+ejecuciones completas del spec finalizaron correctamente.
+
+La regresión final de esta actividad se distribuyó de la siguiente manera:
+
+| Suite | Passed |
+| --- | ---: |
+| Checkout | 8/8 |
+| Login | 3/3 |
+| Inventario | 14/14 |
+| Social Links | 3/3 |
+| Total SauceDemo | 28/28 |
+
+Frente al baseline histórico de 21 casos, la suite suma siete tests: tres de
+Social Links y cuatro generados por el segundo escenario. Frente a la regresión
+posterior a Social Links de 24 casos, suma cuatro tests. La última regresión
+mantuvo cero fallos, skips y resultados flaky en Chromium.
+
+La evidencia de `playwright-report/index.html`, generada el 2026-12-15,
+registra 28 tests esperados y exitosos, 4 workers y una duración de 13144.06 ms.
+`test-results/.last-run.json` registra estado `passed` y ningún test fallido.
+
+### Code Review, riesgos y hallazgos
+
+- No se identificaron defectos bloqueantes.
+- El escenario original permanece intacto y el segundo mantiene el mismo
+  esquema.
+- Los nombres de escenario son únicos; productos y clientes son diferentes.
+- El provider y el spec cargan ambos escenarios sin duplicación de lógica.
+- Las ejecuciones aisladas confirmaron la repetibilidad del flujo.
+- `fullyParallel` puede intercalar tests, pero no afecta el orden de los datos
+  ni genera dependencias entre escenarios.
+- Riesgo residual aceptado: el provider valida estructura, pero no comprueba
+  unicidad, existencia de productos ni consistencia matemática de importes.
+- Riesgo residual aceptado: los precios individuales se verificaron durante la
+  preparación de datos, pero su assertion automatizada corresponde a la
+  Actividad 3.
+- Riesgo residual aceptado: SauceDemo no muestra los datos del cliente en el
+  resumen, por lo que el flujo solo confirma que fueron aceptados.
+- Los importes se almacenan como textos exactos; un cambio legítimo del catálogo
+  o cálculo fiscal requerirá revisar los datos esperados.
+- `git diff --check` no informó errores de espacios ni formato.
+
+### Pendientes
+
+- [ ] Preparar y realizar commit con autorización.
+- [ ] Realizar push con autorización.
+- [ ] Iniciar la Actividad 3 solamente después del cierre en Git y aprobación
+  explícita.
+
+### Próximo paso recomendado
+
+Preparar un commit acotado para la Actividad 2 y su documentación, preservando
+por separado el cambio previo de `AGENTS.md`. Después del cierre en Git, la
+próxima actividad es `3. Checkout Validations`.
