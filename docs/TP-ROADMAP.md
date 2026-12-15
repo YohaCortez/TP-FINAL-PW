@@ -40,7 +40,7 @@ reutilizando la arquitectura del proyecto.
 - [x] Ejecutar regresión.
 - [x] Realizar Code Review.
 - [x] Documentar resultados.
-- [ ] Realizar commit y push.
+- [x] Realizar commit y push.
 
 ## 3. Checkout Validations
 - [ ] Validar productos del carrito.

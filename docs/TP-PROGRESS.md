@@ -142,8 +142,11 @@ explícita.
 
 ## Actividad 2 - JSON & Data Driven Testing
 
-- Estado: técnicamente completada; commit y push pendientes de autorización.
-- Fecha de cierre técnico: 2026-12-15.
+- Estado final: Completed.
+- Fecha de cierre técnico y administrativo: 2026-12-15.
+- Commit de la actividad: `bd29b76 test(saucedemo): agregar segundo escenario de checkout`.
+- Commit separado de convenciones: `8fdeca0 docs: definir convenciones de commits en español`.
+- Rama remota verificada: `origin/tp-final`.
 - Próxima actividad funcional: Actividad 3 - Checkout Validations.
 
 ### Objetivo
@@ -211,7 +214,8 @@ contrastaron con `data/saucedemo-products.json`; no se utilizaron estimaciones.
 | `docs/TP-PROGRESS.md` | Modificado | Documenta implementación, evidencia, revisión, regresión y pendientes. |
 
 El cambio previo de `AGENTS.md`, que exige mensajes de commit en español y
-Conventional Commits, se preservó sin modificaciones durante esta actividad.
+Conventional Commits, se preservó durante la actividad y quedó registrado por
+separado en el commit `8fdeca0`.
 
 ### Decisiones técnicas
 
@@ -299,15 +303,26 @@ registra 28 tests esperados y exitosos, 4 workers y una duración de 13144.06 ms
   o cálculo fiscal requerirá revisar los datos esperados.
 - `git diff --check` no informó errores de espacios ni formato.
 
+### Definition of Done
+
+| Criterio | Estado |
+| --- | --- |
+| Requerimientos cubiertos | Cumplido |
+| Implementación revisada | Cumplido |
+| Testing aislado exitoso | Cumplido |
+| Regresión SauceDemo exitosa | Cumplido |
+| Evidencia registrada | Cumplido |
+| Sin bloqueantes pendientes | Cumplido |
+| Roadmap y progreso actualizados | Cumplido |
+| Cambios comprometidos y publicados | Cumplido |
+
 ### Pendientes
 
-- [ ] Preparar y realizar commit con autorización.
-- [ ] Realizar push con autorización.
-- [ ] Iniciar la Actividad 3 solamente después del cierre en Git y aprobación
-  explícita.
+- Ninguno para la Actividad 2. La implementación y su documentación quedaron
+  publicadas en `origin/tp-final` mediante el commit `bd29b76`.
 
 ### Próximo paso recomendado
 
-Preparar un commit acotado para la Actividad 2 y su documentación, preservando
-por separado el cambio previo de `AGENTS.md`. Después del cierre en Git, la
-próxima actividad es `3. Checkout Validations`.
+Solicitar aprobación explícita para iniciar la Actividad 3 - Checkout
+Validations. No comenzar sus cambios durante el cierre administrativo de esta
+actividad.
