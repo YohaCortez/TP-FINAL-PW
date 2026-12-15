@@ -33,6 +33,16 @@ export class SauceCheckoutOverviewPage {
     return this.cartItemNames.allTextContents();
   }
 
+  getItemPrice(productName: string): Locator {
+    // Asocia el precio con el artículo del resumen que contiene el nombre indicado.
+    return this.page
+      .locator(
+        '[data-test="checkout-summary-container"] [data-test="inventory-item"]',
+      )
+      .filter({ hasText: productName })
+      .locator('[data-test="inventory-item-price"]');
+  }
+
   async getSubtotal(): Promise<string> {
     return this.subtotalLabel.innerText();
   }

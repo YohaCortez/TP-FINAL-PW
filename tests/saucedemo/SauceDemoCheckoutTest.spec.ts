@@ -7,6 +7,7 @@ import { SauceInventoryPage } from "../../pages/saucedemo/SauceInventoryPage";
 import { SauceProductDetailPage } from "../../pages/saucedemo/SauceProductDetailPage";
 import { loadSauceDemoLoginScenarios } from "../../utils/saucedemo/loginScenarioProvider";
 import { loadSauceDemoCheckoutScenarios } from "../../utils/saucedemo/checkoutScenarioProvider";
+import { loadSauceDemoProducts } from "../../utils/saucedemo/productProvider";
 
 const validLoginScenario = loadSauceDemoLoginScenarios().find(
   (scenario) => scenario.expectedOutcome === "success",
@@ -16,11 +17,52 @@ if (!validLoginScenario) {
   throw new Error("No se encontró un escenario de login exitoso.");
 }
 
+// Carga una sola vez el catálogo utilizado como fuente de precios esperados.
+const productCatalog = loadSauceDemoProducts();
+
+function toCents(amountText: string): number {
+  // Trabaja con enteros para evitar errores de precisión al sumar decimales.
+  const match = /(?:^|: )\$(\d+)\.(\d{2})$/.exec(amountText);
+
+  if (!match) {
+    throw new Error(
+      `Formato de importe inválido: "${amountText}". Se esperaba "$00.00" o una etiqueta terminada en "$00.00".`,
+    );
+  }
+
+  const dollars = Number(match[1]);
+  const cents = Number(match[2]);
+
+  return dollars * 100 + cents;
+}
+
 test.describe(
   "SauceDemo - Carrito y checkout",
   { tag: ["@saucedemo", "@cart", "@checkout"] },
   () => {
     for (const scenario of loadSauceDemoCheckoutScenarios()) {
+      // Los cálculos aprobados suponen que cada producto se agrega una sola vez.
+      if (new Set(scenario.products).size !== scenario.products.length) {
+        throw new Error(
+          `${scenario.scenario}: cada producto debe aparecer una sola vez.`,
+        );
+      }
+
+      // Resuelve los datos del catálogo y falla si el escenario contiene un producto inexistente.
+      const expectedProducts = scenario.products.map((productName) => {
+        const product = productCatalog.find(
+          (catalogProduct) => catalogProduct.name === productName,
+        );
+
+        if (!product) {
+          throw new Error(
+            `${scenario.scenario}: "${productName}" no existe en el catálogo.`,
+          );
+        }
+
+        return product;
+      });
+
       test(
         `agrega productos al carrito (${scenario.scenario})`,
         { tag: "@cart" },
@@ -143,6 +185,12 @@ test.describe(
             // antes de que termine la navegación.
             await cartPage.waitUntilLoaded();
             expect(await cartPage.getItemNames()).toEqual(scenario.products);
+            // Comprueba cada precio del carrito contra la fuente única del catálogo.
+            for (const product of expectedProducts) {
+              await expect(cartPage.getItemPrice(product.name)).toHaveText(
+                product.price,
+              );
+            }
           });
 
           await test.step("Completa los datos de envío", async () => {
@@ -160,11 +208,38 @@ test.describe(
               scenario.products.length,
             );
             expect(await overviewPage.getItemNames()).toEqual(scenario.products);
-            expect(await overviewPage.getSubtotal()).toBe(
-              scenario.expected.subtotal,
+            // Conserva los precios reales del resumen para calcular luego el subtotal.
+            const displayedItemPrices: string[] = [];
+
+            for (const product of expectedProducts) {
+              const itemPrice = overviewPage.getItemPrice(product.name);
+
+              await expect(itemPrice).toHaveText(product.price);
+              displayedItemPrices.push(await itemPrice.innerText());
+            }
+            const displayedSubtotal = await overviewPage.getSubtotal();
+            const displayedTax = await overviewPage.getTax();
+            const displayedTotal = await overviewPage.getTotal();
+
+            // Suma los precios reales mostrados para comprobar el subtotal de la interfaz.
+            const calculatedSubtotal = displayedItemPrices.reduce(
+              (accumulated, priceText) => accumulated + toCents(priceText),
+              0,
             );
-            expect(await overviewPage.getTax()).toBe(scenario.expected.tax);
-            expect(await overviewPage.getTotal()).toBe(scenario.expected.total);
+
+            const subtotalInCents = toCents(displayedSubtotal);
+            const taxInCents = toCents(displayedTax);
+            const totalInCents = toCents(displayedTotal);
+
+            expect(calculatedSubtotal).toBe(subtotalInCents);
+
+            // Comprueba la relación entre importes sin asumir una tasa fiscal fija.
+            expect(subtotalInCents + taxInCents).toBe(totalInCents);
+
+            // Mantiene las validaciones exactas definidas por el escenario.
+            expect(displayedSubtotal).toBe(scenario.expected.subtotal);
+            expect(displayedTax).toBe(scenario.expected.tax);
+            expect(displayedTotal).toBe(scenario.expected.total);
           });
 
           await test.step("Finaliza el pedido y verifica la confirmación", async () => {
