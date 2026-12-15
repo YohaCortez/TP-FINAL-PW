@@ -110,3 +110,6 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Professor-provided course materials (not for public repositories)
+/docs/Consigna/
