@@ -147,3 +147,19 @@ An activity is considered completed when:
 - Do not publish the professor's documents without
   authorization.
 - Prioritize the final project acceptance criteria.
+
+
+## 11. Context and Token Optimization
+
+- Reuse previous analysis and documented technical decisions.
+- Do not repeat completed analysis unless the code has changed.
+- Read only the files relevant to the current activity.
+- Consult only the relevant sections of TP-ROADMAP.md and TP-PROGRESS.md.
+- Do not reread the entire project requirements unless necessary.
+- Avoid repeating project context and previous test results.
+- Keep responses concise and focused on new findings.
+- Combine analysis and proposal when the context is already known.
+- Combine implementation and isolated testing.
+- Combine Code Review and regression when no blocking issues are found.
+- Maintain all verification steps and user approval checkpoints.
+- Stop and report unexpected findings before expanding the scope.
