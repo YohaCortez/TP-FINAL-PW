@@ -67,12 +67,12 @@ reutilizando la arquitectura del proyecto.
 - [x] Validar ejecución en GitHub Actions.
 
 ## 5. Final Review & Delivery
-- [ ] Revisar cumplimiento de la consigna.
-- [ ] Ejecutar regresión final.
-- [ ] Revisar calidad del código.
-- [ ] Actualizar README.md.
-- [ ] Verificar reproducibilidad.
-- [ ] Crear o revisar Pull Request hacia main.
-- [ ] Verificar CI exitoso.
-- [ ] Guardar evidencia final.
-- [ ] Preparar demo de hasta 5 minutos.
+- [x] Revisar cumplimiento de la consigna.
+- [x] Ejecutar regresión final.
+- [x] Revisar calidad del código.
+- [x] Actualizar README.md.
+- [x] Verificar reproducibilidad.
+- [x] Crear o revisar Pull Request hacia main.
+- [x] Verificar CI exitoso.
+- [x] Guardar evidencia final.
+- [x] Preparar demo de hasta 5 minutos.

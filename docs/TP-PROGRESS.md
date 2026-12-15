@@ -11,9 +11,9 @@
 - [x] Escenarios JSON
 - [x] Validaciones de checkout
 - [x] GitHub Actions
-- [ ] README
-- [ ] Regresión final
-- [ ] Pull Request
+- [x] README
+- [x] Regresión final
+- [x] Pull Request
 
 ## Actividad 1 - Social Links
 
@@ -575,3 +575,134 @@ el Pull Request #1 y el reporte de Playwright quedó disponible como artefacto.
 
 Solicitar aprobación explícita para iniciar la Actividad 5 - Final Review &
 Delivery. No realizar todavía el merge del Pull Request.
+
+## Actividad 5 - Final Review & Delivery
+
+- Estado: revisión, documentación, regresión, evidencia y demo completadas.
+- Fecha de cierre técnico: 2026-12-15.
+- Rama de trabajo: `tp-final`.
+- Pull Request: [#1 - PW - TP FINAL | Automatización E2E de SauceDemo con Playwright](https://github.com/YohaCortez/TP-FINAL-PW/pull/1).
+- Baseline final esperado: 28 passed, 0 failed, 0 skipped y 0 flaky.
+
+### Objetivo
+
+Realizar la revisión integral del trabajo práctico, confirmar el cumplimiento
+de la consigna, documentar la ejecución y el reporte, verificar la
+reproducibilidad local y en CI, y preparar una demo de hasta cinco minutos.
+
+### Resumen de cierre
+
+- Se creó `README.md` con alcance, requisitos, instalación, comandos de
+  ejecución, reporte local, GitHub Actions, estructura, enfoque Data Driven y
+  criterios de repetibilidad.
+- Se revisó el diff completo de SauceDemo respecto de `main`, sin reanalizar
+  Booking ni ejercicios fuera del alcance.
+- Se comprobó que los cambios no contienen `test.only`, `describe.only` ni
+  esperas fijas mediante `waitForTimeout`.
+- Se verificó que los locators nuevos permanezcan encapsulados en Page Objects
+  y que los tests reutilicen fixtures, providers y datos existentes.
+- Se ejecutó la regresión final con `npm run test:saucedemo`.
+- Se confirmó la reproducibilidad mediante una ejecución local final y
+  ejecuciones exitosas en GitHub Actions.
+- Se revisó el Pull Request #1, su check, sus pasos y la publicación del
+  artefacto `playwright-report`.
+- Se preparó un guion de presentación de hasta cinco minutos con actividades,
+  cambios, validaciones, resultados y cierre.
+- Se corrigió el salto de línea final del workflow sin alterar su
+  comportamiento.
+
+### Archivos del cierre
+
+| Archivo | Propósito |
+| --- | --- |
+| `README.md` | Documenta instalación, ejecución, reportes, arquitectura y repetibilidad. |
+| `.github/workflows/playwright.yml` | Normaliza el salto de línea final del workflow verificado. |
+| `docs/TP-ROADMAP.md` | Registra el cumplimiento de todas las tareas de la Actividad 5. |
+| `docs/TP-PROGRESS.md` | Conserva la evidencia, revisión y Definition of Done final. |
+
+El guion `output/documents/guion_presentacion_tp_final_saucedemo.docx` se
+generó como material auxiliar local para la exposición. La carpeta `output/`
+permanece ignorada y el documento no forma parte de la entrega versionada.
+
+### Cumplimiento de la consigna
+
+| Requisito | Evidencia |
+| --- | --- |
+| Enlaces de X, Facebook y LinkedIn | Tres tests independientes validan atributos, popup, destino y regreso a SauceDemo. |
+| Dos compras desde JSON | Dos escenarios con productos y clientes diferentes se cargan mediante el provider existente. |
+| Carrito, resumen y confirmación | Se validan productos, precios, importes, consistencia matemática y finalización. |
+| Ejecución local | `npm run test:saucedemo` finalizó con 28 pruebas exitosas. |
+| Pull Request y CI | El PR #1 activó correctamente el workflow de SauceDemo. |
+| Reporte consultable | El artefacto `playwright-report` fue descargado y abierto. |
+| README | Incluye comando, consulta del reporte y nota de repetibilidad. |
+| Demo | Se preparó un guion con una duración objetivo máxima de cinco minutos. |
+
+### Resultados finales
+
+| Ejecución | Passed | Failed | Skipped | Flaky | Workers | Duración |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Regresión local final | 28 | 0 | 0 | 0 | 4 | 8.8 s |
+| GitHub Actions - ejecución #4 | 28 | 0 | 0 | 0 | 1 | 11.8 s |
+
+La regresión local generó `playwright-report/index.html`. El archivo
+`test-results/.last-run.json` registró estado `passed` y ningún test fallido.
+
+La ejecución #4 de GitHub Actions finalizó con estado `success`. Los pasos de
+checkout, Node.js, dependencias, Chromium, pruebas y publicación del reporte
+fueron exitosos. El artefacto se publicó con una retención de 30 días.
+
+### Code Review, reproducibilidad y riesgos
+
+- No se identificaron defectos bloqueantes.
+- Los cambios respetan Page Object Model y Data Driven Testing.
+- No se duplicaron login, fixtures, providers ni lógica de checkout.
+- No se encontraron esperas fijas ni tests limitados mediante `.only`.
+- Las navegaciones sociales se interceptan de forma controlada y no dependen
+  de la disponibilidad de los sitios externos.
+- Los cálculos monetarios utilizan centavos y fuentes independientes para
+  validar los importes esperados.
+- El fallo transitorio de CP-03 observado durante la Actividad 4 no se
+  reprodujo en la regresión final ni en las ejecuciones posteriores de CI.
+- Hallazgo no bloqueante: las ejecuciones locales muestran una advertencia por
+  `NO_COLOR` y `FORCE_COLOR`, sin impacto en los resultados.
+- Riesgo residual: SauceDemo es una aplicación externa y su disponibilidad o
+  rendimiento puede afectar futuras ejecuciones.
+- Riesgo residual: `node-version: lts/*` puede resolver otra versión LTS con el
+  tiempo, aunque mantiene el objetivo académico de usar una versión soportada.
+
+### Evidencia final
+
+- Pull Request: <https://github.com/YohaCortez/TP-FINAL-PW/pull/1>.
+- Workflow verificado: <https://github.com/YohaCortez/TP-FINAL-PW/actions/runs/49660805184>.
+- Resultado local final: 28 passed en 8.8 s.
+- Resultado CI verificado: 28 passed en 11.8 s.
+- Reporte local HTML generado correctamente.
+- Artefacto remoto descargado, descomprimido y abierto correctamente.
+- Guion de demo `.docx` generado y revisado visualmente en cinco páginas.
+
+### Definition of Done
+
+| Criterio | Estado |
+| --- | --- |
+| Requerimientos obligatorios cubiertos | Cumplido |
+| Code Review final | Cumplido |
+| Regresión final exitosa | Cumplido |
+| Reproducibilidad local y CI | Cumplido |
+| README actualizado | Cumplido |
+| Pull Request revisado | Cumplido |
+| CI y artefacto verificados | Cumplido |
+| Evidencia final registrada | Cumplido |
+| Demo de hasta cinco minutos preparada | Cumplido |
+| Roadmap y progreso actualizados | Cumplido |
+
+La Actividad 5 cumple su Definition of Done. La entrega queda lista para la
+revisión final del Pull Request y el merge con aprobación explícita.
+
+### Pendientes
+
+- Realizar el merge del Pull Request #1 únicamente con aprobación explícita.
+
+### Próximo paso recomendado
+
+Publicar el cierre, verificar el workflow del último commit y, si permanece
+exitoso, solicitar autorización para realizar el merge hacia `main`.
