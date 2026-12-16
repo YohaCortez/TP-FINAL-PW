@@ -1,5 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { SauceHeader } from "./SauceHeader";
+import { SauceFooter } from "./SauceFooter";
 import { toProductSlug } from "../../utils/saucedemo/productSlug";
 
 export type ProductSortOption = "az" | "za" | "lohi" | "hilo";
@@ -21,6 +22,10 @@ export class SauceInventoryPage {
   readonly activeSortOption: Locator;
   private readonly header: SauceHeader;
 
+  // El footer se expone públicamente porque los tests necesitan utilizar
+  // sus locators y comportamientos sin duplicar selectores.
+  readonly footer: SauceFooter;
+
   constructor(page: Page) {
     this.page = page;
     this.inventoryTitle = page.locator('[data-test="title"]');
@@ -30,6 +35,7 @@ export class SauceInventoryPage {
     this.sortSelect = page.locator('[data-test="product-sort-container"]');
     this.activeSortOption = page.locator('[data-test="active-option"]');
     this.header = new SauceHeader(page);
+    this.footer = new SauceFooter(page);
   }
 
   async waitUntilLoaded(): Promise<void> {
